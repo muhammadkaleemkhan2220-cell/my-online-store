@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Online Store</title>
+<style>
+:root{--navy:#172c45;--gold:#f2b84b;--ink:#17212b;--muted:#667085;--bg:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:22px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:24px;font-weight:800;direction:ltr}.tag{color:#dce6f1;margin-top:5px;font-size:13px}
+.cart{border:1px solid #ffffff55;border-radius:12px;padding:10px 14px;color:white;background:#ffffff12}
+.hero{background:linear-gradient(115deg,#203d5d,#315d7c);color:white;padding:48px 20px;text-align:center}
+.hero h1{font-size:clamp(27px,5vw,44px);margin:0 0 12px}.hero p{margin:0;color:#e1eaf2}
+.wrap{max-width:1120px;margin:28px auto;padding:0 18px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h2{margin:0 0 16px}.note{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:white;border:1px solid #e7ebf0;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #172c450c}
+.pic{height:155px;background:#e8edf2;display:grid;place-items:center;font-size:64px}
+.info{padding:15px}.info h3{margin:0 0 8px;font-size:18px}.price{font-weight:800;color:#1e5b46;font-size:18px;margin:8px 0 13px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:700;background:var(--navy);color:#fff}
+button:hover{filter:brightness(1.12)}.add{width:100%}
+.panel{background:white;border:1px solid #e7ebf0;border-radius:16px;padding:20px;margin-top:26px}
+.rowitem{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #edf0f3;padding:12px 0}
+.qty{display:flex;align-items:center;gap:8px}.qty button{padding:5px 10px}
+.total{font-size:20px;font-weight:800;margin:16px 0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:grid;gap:6px;font-size:14px}input,textarea,select{width:100%;padding:12px;border:1px solid #d6dde5;border-radius:10px;font:inherit;background:white}
+textarea{min-height:85px;grid-column:1/-1}
+.full{grid-column:1/-1}
+footer{text-align:center;padding:25px;color:#667085;font-size:13px}
+.empty{color:var(--muted);padding:8px 0}
+@media(max-width:560px){header{padding:18px}.hero{padding:36px 18px}.wrap{margin:22px auto}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">MY ONLINE STORE</div><div class="tag">Shop Smart. Shop Easy.</div></div>
+ <div class="cart">🛒 کارٹ: <span id="cartCount">0</span></div>
+</header>
+<section class="hero"><h1>ہر چیز، ایک ہی جگہ!</h1><p>اپنی پسندیدہ چیزیں آسانی سے منتخب کریں اور آرڈر تیار کریں۔</p></section>
+<main class="wrap">
+ <div class="sectionhead"><h2>ہماری مصنوعات</h2><span class="note">نمونہ مصنوعات اور قیمتیں — اپنی اصل فہرست سے تبدیل کریں</span></div>
+ <div class="grid" id="products"></div>
+ <section class="panel" id="cartPanel">
+  <h2>آپ کا شاپنگ کارٹ</h2><div id="cartItems" class="empty">آپ کا کارٹ ابھی خالی ہے۔</div>
+  <div class="total">کل رقم: <span id="total">Rs. 0</span></div>
+  <h2>آرڈر کی تفصیلات</h2>
+  <form id="checkout">
+   <label>آپ کا نام<input name="name" required placeholder="پورا نام"></label>
+   <label>موبائل نمبر<input name="phone" required inputmode="tel" placeholder="03XXXXXXXXX"></label>
+   <label class="full">مکمل پتہ<textarea name="address" required placeholder="گھر، گلی، شہر اور ضلع"></textarea></label>
+   <label>ادائیگی کا طریقہ<select name="payment"><option>Cash on Delivery (دستیابی کی تصدیق ضروری)</option><option>دکاندار سے رابطے کے بعد</option></select></label>
+   <label>اضافی نوٹ<input name="note" placeholder="سائز، رنگ یا دوسری ہدایت"></label>
+   <button class="full" type="submit">آرڈر کی تفصیل تیار کریں</button>
+  </form>
+  <p class="note">یہ ابتدائی ویب اسٹور ڈیمو ہے۔ آرڈر فی الحال آپ کے آلے پر خلاصے کی صورت میں تیار ہوگا؛ حقیقی آرڈر وصول کرنے کے لیے اسٹور کا WhatsApp نمبر اور ویب ہوسٹنگ منسلک کرنا ہوگا۔</p>
+  <div id="orderResult" aria-live="polite"></div>
+ </section>
+</main>
+<footer>© My Online Store — پاکستان</footer>
+<script>
+const products=[
+ {id:1,name:"کلاسک واچ",price:2499,emoji:"⌚",desc:"روزمرہ استعمال کے لیے"},
+ {id:2,name:"اسمارٹ فون کور",price:799,emoji:"📱",desc:"سادہ اور خوبصورت ڈیزائن"},
+ {id:3,name:"کیژول شرٹ",price:1899,emoji:"👕",desc:"آرام دہ روزمرہ لباس"},
+ {id:4,name:"اسپورٹس شوز",price:3299,emoji:"👟",desc:"روزمرہ اور واک کے لیے"},
+ {id:5,name:"اسکن کیئر سیٹ",price:2199,emoji:"🧴",desc:"بنیادی نگہداشت کی مصنوعات"},
+ {id:6,name:"سن گلاسز",price:1299,emoji:"🕶️",desc:"سادہ اسٹائل"}
+];
+const cart={};
+const money=n=>"Rs. "+n.toLocaleString("en-PK");
+function renderProducts(){document.getElementById("products").innerHTML=products.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="note">${p.desc}</div><div class="price">${money(p.price)}</div><button class="add" onclick="add(${p.id})">کارٹ میں شامل کریں</button></div></article>`).join("")}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){
+ const entries=Object.entries(cart);let count=0,total=0;
+ entries.forEach(([id,q])=>{count+=q;total+=products.find(p=>p.id==id).price*q});
+ document.getElementById("cartCount").textContent=count;document.getElementById("total").textContent=money(total);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="rowitem"><div><b>${p.name}</b><div class="note">${money(p.price)} × ${q}</div></div><div class="qty"><button type="button" onclick="change(${id},-1)">−</button><b>${q}</b><button type="button" onclick="change(${id},1)">+</button></div></div>`}).join(""):'آپ کا کارٹ ابھی خالی ہے۔';
+}
+document.getElementById("checkout").addEventListener("submit",e=>{
+ e.preventDefault();const entries=Object.entries(cart);if(!entries.length){alert("پہلے کوئی پروڈکٹ کارٹ میں شامل کریں۔");return}
+ const f=new FormData(e.target);let lines=entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return `${p.name} × ${q} = ${money(p.price*q)}`});
+ const total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ const summary=`آرڈر — My Online Store\nنام: ${f.get("name")}\nموبائل: ${f.get("phone")}\nپتہ: ${f.get("address")}\nادائیگی: ${f.get("payment")}\nمصنوعات:\n${lines.join("\n")}\nکل: ${money(total)}\nنوٹ: ${f.get("note")||"کوئی نہیں"}`;
+ const box=document.getElementById("orderResult");box.innerHTML=`<div class="panel"><h3>آپ کے آرڈر کا خلاصہ</h3><pre style="white-space:pre-wrap;font:14px/1.8 Tahoma,Arial">${summary.replaceAll("&","&amp;").replaceAll("<","&lt;")}</pre><button type="button" id="copyOrder">آرڈر کا خلاصہ کاپی کریں</button></div>`;
+ document.getElementById("copyOrder").onclick=()=>navigator.clipboard.writeText(summary).then(()=>alert("آرڈر کا خلاصہ کاپی ہوگیا۔"));
+});
+renderProducts();renderCart();
+</script>
+</body></html>
