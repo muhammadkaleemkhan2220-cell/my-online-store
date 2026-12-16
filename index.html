@@ -67,7 +67,7 @@ const products=[
  {id:4,name:"اسپورٹس شوز",price:3299,emoji:"👟",desc:"روزمرہ اور واک کے لیے"},
  {id:5,name:"اسکن کیئر سیٹ",price:2199,emoji:"🧴",desc:"بنیادی نگہداشت کی مصنوعات"},
  {id:6,name:"سن گلاسز",price:1299,emoji:"🕶️",desc:"سادہ اسٹائل"}
-];
+]
 const cart={};
 const money=n=>"Rs. "+n.toLocaleString("en-PK");
 function renderProducts(){document.getElementById("products").innerHTML=products.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="note">${p.desc}</div><div class="price">${money(p.price)}</div><button class="add" onclick="add(${p.id})">کارٹ میں شامل کریں</button></div></article>`).join("")}
